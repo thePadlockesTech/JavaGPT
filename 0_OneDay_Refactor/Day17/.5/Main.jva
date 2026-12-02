@@ -1,0 +1,25 @@
+import java.util.ArrayList;
+
+public class Main {
+    public static void main(String[] args) {
+       ArrayList<Character> characters = new ArrayList<>();
+
+       Character losse = new Character("Losse", 100, 25);
+       Character goblin = new Character("Goblin", 60, 15);
+       Character orc = new Character("Orc", 150, 30);
+
+        characters.add(losse);
+        characters.add(goblin);
+        characters.add(orc);
+
+        System.out.println(characters.size());
+
+        for(Character character : characters) {
+            System.out.println("Name: " + character.getName());
+            System.out.println("HP: " + character.getHealth() + "/" + character.getMaxHealth());
+            System.out.println("Attack Power: " + character.getAttackPower());
+            System.out.println("Status: " + (character.isAlive() ? "Alive\n" : "Dead\n"));
+        }
+    }
+}
+

@@ -1,0 +1,17 @@
+public class Main {
+    public static void main(String[] args) {
+       Character losse = new Character("Losse", 100, 25);
+
+       losse.takeDamage(35);
+       System.out.println(losse.getName() + " HP: " + losse.getHealth());
+       losse.heal(20);
+        System.out.println(losse.getName() + " HP: " + losse.getHealth());
+       losse.heal(50);
+        System.out.println(losse.getName() + " HP: " + losse.getHealth());
+       losse.takeDamage(150);
+        System.out.println(losse.getName() + " HP: " + losse.getHealth());
+       System.out.println("Status: " + (losse.isAlive() ? "Alive" : "Dead"));
+
+    }
+}
+
