@@ -1,0 +1,12 @@
+public class Warrior extends Character {
+    private int armor;
+
+    public Warrior(String name, int health, int attackPower, int armor) {
+        super(name, health, attackPower);
+        this.armor = armor;
+    }
+
+    public int getArmor() {
+        return armor;
+    }
+}
