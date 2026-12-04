@@ -16,3 +16,22 @@ Translated everything in C++ to Java. Just basic concepts from variables, basic 
 (.5) Abstract Classes - Use public abstract class Character { } when you want every Character to be a type of Character, like Warrior, Mage, Rogue, or Monster. You can then use abstract methods to allow the different Characters to implement their own logic. Abstract Methods and classes force errors in the editor unless you do them correctly. This causes you to make the proper logic for classes and characters, especially weeks from now. Where Polymorphism will result in default logic, Abstraction forces you to make the logic per character. 
 
 (.6) Independent Assessment - What a coincidence. I wanted to make Losse a Rogue. ChatGPT just suggested I make a Rogue on my own. I'll rename the losse character to rubbe and make losse a Rogue. This part is all on my own (unless I get stuck).
+
+# Day 19
+(.1) Introduction to Interfaces - What if we want objects that can receive damage but are not characters, like WoodenCrate and CastleWall? An interface defines a contract that implementing classes agree to satisfy. 
+
+public interface Damagable {
+	void takeDamage(int damage);
+}
+
+public class WoodenCrate implements Damagable {
+	privatee int durability = 50;
+	
+	@Overide
+	public void takeDamage(int damage) {
+		durability = Math.max(0, durability - damage);
+}
+}
+
+Interfaces are widely used to allow different services, repositories, and other software components to work interchangeably. 
+
