@@ -27,7 +27,7 @@ public interface Damagable {
 public class WoodenCrate implements Damagable {
 	privatee int durability = 50;
 	
-	@Overide
+	Overide
 	public void takeDamage(int damage) {
 		durability = Math.max(0, durability - damage);
 }
@@ -35,3 +35,8 @@ public class WoodenCrate implements Damagable {
 
 Interfaces are widely used to allow different services, repositories, and other software components to work interchangeably. 
 
+12042026 -> First off, I changed what I am asking from ChatGPT. I am now having it gradually give me the ability to do the software design and requirements analysis. I noticed I'm good at coding, but only with clear instructions. I want to give myself those instructions by developing my weakest skill, software design.
+
+(.2) Multiple Interfaces - This actually feels like software engineering now! It was too easy just answering the designs ChatGPT was giving me. Now I gotta build from the ground up myself. This will be much more effective, and difficult. I learned about interface segregation principle (making a new interface that effects some but not all classes) and single source of truth (don't introduce a feature that operates exactly like another feature) and regression testing (verify that introducing a new feature hasn't broken previously working functionality). 
+
+I made a new interface called Repairable that can be added to classes that can restore durability. It isn't added to the WoodenCrate but it is added to the CastleWall and future classes that may need it. It has a simple int function of applyRepair that adds the amount given to the durability. A CastleWall has a maximum that it will then Override the function with then it returns the durability minus the initial durability. Destroyed objects cannot be repaired, and 0 and negative repair amounts result in nothing...
