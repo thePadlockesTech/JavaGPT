@@ -40,3 +40,37 @@ Interfaces are widely used to allow different services, repositories, and other 
 (.2) Multiple Interfaces - This actually feels like software engineering now! It was too easy just answering the designs ChatGPT was giving me. Now I gotta build from the ground up myself. This will be much more effective, and difficult. I learned about interface segregation principle (making a new interface that effects some but not all classes) and single source of truth (don't introduce a feature that operates exactly like another feature) and regression testing (verify that introducing a new feature hasn't broken previously working functionality). 
 
 I made a new interface called Repairable that can be added to classes that can restore durability. It isn't added to the WoodenCrate but it is added to the CastleWall and future classes that may need it. It has a simple int function of applyRepair that adds the amount given to the durability. A CastleWall has a maximum that it will then Override the function with then it returns the durability minus the initial durability. Destroyed objects cannot be repaired, and 0 and negative repair amounts result in nothing...
+
+(.3) This section was a review of Concrete vs Abstract Classes. Concrete Classes can be overriden, and they have a presence in the code. You can create them. Abstract Classes must be overriden and you cannot create them. Instead you must extend from them to make a class that is related. For instance, you can't have a Weapon Object, but you can extend a Dagger class/object from Weapon. 
+
+(.4) Composition. This is a HAS-A relationship. Remember, Inheritance is a IS-A relationship. A Rogue IS-A Character who HAS-A Dagger which IS-A Weapon. Think of it like it sounds: Composition is adding to something. So you add components to a Character to build something unique. 
+
+In Java, you model this relationship by storing a reference to an object as an instance field. 
+
+public class Engine {
+    public void start() {
+        System.out.println("Engine started!");
+    }
+
+    public void stop() {
+        System.out.println("Engine stopped!");
+    }
+}
+
+public class Car {
+    private Engine engine;
+
+    public Car() {
+        this.engine = new Engine();
+    }
+
+    public void startCar() {
+        engine.start();
+    }
+
+    public void stopCar() {
+        engine.stop();
+    }
+}
+
+The car is using delegation to have the engine instance perform its functionality.
