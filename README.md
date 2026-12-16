@@ -85,3 +85,10 @@ I implemented the Weapon class into my main system and now the characters can eq
 
 (.6) More items, introducing an inventory and consumables. 
 
+I got a little stuck trying to figure out how to do this as this is Independent and I'm still taking baby steps: 
+
+ChatGPT: 
+Whenever you're confused about where to put code, ask yourself three questions:
+- Ownership: Which object owns this data?
+- Responsibility: Which object should perform this action?
+- Reusability: Will multiple classes need this functionality?
