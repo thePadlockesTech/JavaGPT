@@ -34,51 +34,46 @@ public class Main {
     public static void main(String[] args) {
 
         ArrayList<Character> characters = new ArrayList<>();
-        Rogue losse = new Rogue("Losse", 90, 25, 60);
-        Mage muse = new Mage("Muse", 80, 20, 100);
+        Rogue losse = new Rogue("Losse", 180, 25, 60);
+        Mage muse = new Mage("Muse", 100, 20, 25);
         characters.add(losse);
-        characters.add(new Warrior("Rubbe", 150, 30, 10));
+        characters.add(new Warrior("Rubbe", 250, 30, 10));
         characters.add(muse);
-        characters.add(new Monster("Hemogobin", 60, 15));
+        characters.add(new Monster("Hemogobin", 300, 15));
 
-        //displayCharacters(characters);
+        Weapon ironSword = new Weapon("Iron Sword", 50);
+        Weapon ironDagger = new Weapon("Iron Dagger", 35);
+        Weapon crystalStaff = new Weapon("Crystal Staff", 20);
 
-        /*Combat Scenario
+        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
+        attack(characters.get(1), characters.get(3));
+        characters.get(1).equip(ironSword);
+        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
+        attack(characters.get(1), characters.get(3));
+
+        characters.get(2).equip(crystalStaff);
+        System.out.println(characters.get(2).getName() + " has: " + characters.get(2).getAttackPower() + " attack power!");
+        attack(characters.get(2), characters.get(3));
+        System.out.println(characters.get(2).getName() + " has: " + characters.get(2).getAttackPower() + " attack power!");
+        attack(characters.get(2), characters.get(3));
+
+        characters.get(0).equip(ironDagger);
+        System.out.println(characters.get(0).getName() + " has: " + characters.get(0).getAttackPower() + " attack power!");
         attack(characters.get(0), characters.get(1));
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
+
+        characters.get(1).equip(ironDagger);
+        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
         attack(characters.get(1), characters.get(0));
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
-        attack(characters.get(0), characters.get(1));
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
-        losse.restoreEnergy(10);
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
-        attack(characters.get(0), characters.get(1));
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
-        attack(characters.get(0), characters.get(1));
-        System.out.println(losse.getName() + " SP: " + losse.getEnergy() + "/" + losse.getMaxEnergy());
-        */
-
-        //Fresh Rogue
-        Rogue chain = new Rogue("Chain", 95, 25, 60);
-        chain.restoreEnergy(30);
-        System.out.println(chain.getName() + " SP: " + chain.getEnergy() + "/" + chain.getMaxEnergy());
-
-        //Rogue vs Warrior
-        Warrior link = new Warrior("Link", 215, 30, 10);
-        attack(chain, link);
-        System.out.println(chain.getName() + " SP: " + chain.getEnergy() + "/" + chain.getMaxEnergy());
-        attack(chain, link);
-        System.out.println(chain.getName() + " SP: " + chain.getEnergy() + "/" + chain.getMaxEnergy());
-        attack(chain, link);
-        System.out.println(chain.getName() + " SP: " + chain.getEnergy() + "/" + chain.getMaxEnergy());
-        attack(chain, link);
-        System.out.println(chain.getName() + " SP: " + chain.getEnergy() + "/" + chain.getMaxEnergy());
+        characters.get(1).equip(null);
+        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
+        attack(characters.get(1), characters.get(0));
 
 
+        System.out.println(muse.getName() + " has: " +
+                muse.getMana() + " mana!");
 
-        //displayCharacters(characters);
-
-
+        System.out.println(losse.getName() + " has: " +
+                losse.getEnergy() + " energy!");
 
     }
 }

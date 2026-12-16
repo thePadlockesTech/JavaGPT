@@ -4,6 +4,8 @@ public abstract class Character {
     private int maxHealth;
     private int attackPower;
 
+    private Weapon weapon;
+
     public abstract String getCharacterType();
     public abstract int calculateAttackDamage();
 
@@ -26,9 +28,18 @@ public abstract class Character {
         return maxHealth;
     }
 
+    public void equip(Weapon equippedWeapon) {
+        weapon = equippedWeapon;
+    }
+
     public int getAttackPower() {
+        if(weapon != null) {
+            return attackPower + weapon.getDamage();
+        }
         return attackPower;
     }
+
+
 
     public boolean isAlive() {
         return health > 0;

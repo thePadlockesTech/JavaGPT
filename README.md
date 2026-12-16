@@ -74,3 +74,14 @@ public class Car {
 }
 
 The car is using delegation to have the engine instance perform its functionality.
+
+# December 16, 2026
+
+I decided knowing all the requirements and design are not necessary at this stage. I am not even a junior programmer but I'm doing senior level work. We'll go back to the coding and less design. 
+
+(.5) Going back to the CharacterManagementSystemJava project. 
+
+I implemented the Weapon class into my main system and now the characters can equip weapons freely. I tested with ChatGPT to determine attack power from being equipped and using special attacks like for the Mage and Rogue. 
+
+(.6) More items, introducing an inventory and consumables. 
+
