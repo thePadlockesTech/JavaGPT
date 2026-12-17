@@ -121,3 +121,7 @@ You can put multiple catch blocks in a single try, but the order of operations m
 
 (.2C) finally 
 
+Execute cleanup and other operations regardless of whether an exception occurs, under normal JVM execution. 
+
+a finally block can execute even if try and catch have return statements. it executes before those returns happen. 
+
