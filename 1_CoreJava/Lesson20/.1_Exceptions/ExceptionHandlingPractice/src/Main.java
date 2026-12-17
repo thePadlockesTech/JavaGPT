@@ -1,11 +1,13 @@
+import java.rmi.AccessException;
 import java.util.ArrayList;
 
 void main() {
     /*Imagine the functions being uncommented one at a time.
     arithmeticError();
     invalidReference();
-    invalidCollectionAccess();
     */
+    invalidCollectionAccess();
+
 }
 
 void arithmeticError() {
@@ -29,6 +31,12 @@ void invalidCollectionAccess() {
     inventory.add("Health Potion");
     inventory.add("Mana Potion");
 
-    System.out.println(inventory.get(2));
-    System.out.println("Program completed.");
+    try {
+        System.out.println(inventory.get(-1));
+    }
+    catch(IndexOutOfBoundsException e)
+    {
+        System.out.println("Invalid inventory selection " + e.getMessage());
+    }
+    System.out.println("Inventory access completed.");
 }

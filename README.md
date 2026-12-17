@@ -99,3 +99,20 @@ ChatGPT suggested that I break the problem down, which I should have thought of 
 
 Open/Closed Principle: Software should be open for extention but closed for modification. 
 
+# Lesson 20 
+
+From now on, we are calling these lessons instead of days. It started taking longer than one day to finish one...
+
+This Lesson is about exception handling. 
+
+(.1) There are compliation errors, runtime exceptions and logic errors. 
+compliation errors are when you miss something like a semicolon
+runtime exceptions are something like integer divison by 0 
+logic error is maybe subtracting damage = 150 from health = 100 and getting a negative number. 
+
+(.2) try and catch blocks to handle exceptions.
+
+try is used to try some code that might have an exception and catch is used to display what went wrong. The code continues from there. 
+Some exceptions include ArithmeticException and IndexOutOfBoundsException. You can combine your own message with an e.getMessage(). These use Inheritance and are subclasses of the RuntimeException class, which is a subclass of the Exception class. 
+
+(.3)
