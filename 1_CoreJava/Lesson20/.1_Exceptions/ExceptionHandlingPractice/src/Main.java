@@ -5,8 +5,15 @@ void main() {
     /*Imagine the functions being uncommented one at a time.
     arithmeticError();
     invalidReference();
-    */
     invalidCollectionAccess();
+    */
+    ArrayList<String> characterData = new ArrayList<>();
+
+    characterData.add("100");
+    characterData.add("Goblin");
+    characterData.add("75");
+
+    processCharacterHealth(characterData, 3);
 
 }
 
@@ -39,4 +46,16 @@ void invalidCollectionAccess() {
         System.out.println("Invalid inventory selection " + e.getMessage());
     }
     System.out.println("Inventory access completed.");
+}
+
+void processCharacterHealth(ArrayList<String> characterData, int index) {
+    try {
+       int health = Integer.parseInt(characterData.get(index));
+       System.out.println("Health: " + health);
+    } catch (NumberFormatException e) {
+        System.out.println("Not a number. " + e.getMessage());
+    } catch (IndexOutOfBoundsException e) {
+        System.out.println("Invalid string positioning. " + e.getMessage());
+    }
+    System.out.println("Character processing completed");
 }

@@ -115,4 +115,9 @@ logic error is maybe subtracting damage = 150 from health = 100 and getting a ne
 try is used to try some code that might have an exception and catch is used to display what went wrong. The code continues from there. 
 Some exceptions include ArithmeticException and IndexOutOfBoundsException. You can combine your own message with an e.getMessage(). These use Inheritance and are subclasses of the RuntimeException class, which is a subclass of the Exception class. 
 
-(.3)
+(.2B) multiple catch blocks
+
+You can put multiple catch blocks in a single try, but the order of operations matter. The child exceptions must come before their parent types. 
+
+(.2C) finally 
+
