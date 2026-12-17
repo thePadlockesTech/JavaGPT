@@ -13,7 +13,8 @@ void main() {
     characterData.add("Goblin");
     characterData.add("75");
 
-    processCharacterHealth(characterData, 3);
+    int health = retrieveCharacterHealth(characterData, 3);
+    System.out.println("Health: " + health);
 
 }
 
@@ -48,14 +49,16 @@ void invalidCollectionAccess() {
     System.out.println("Inventory access completed.");
 }
 
-void processCharacterHealth(ArrayList<String> characterData, int index) {
+int retrieveCharacterHealth(ArrayList<String> characterData, int index) {
     try {
-       int health = Integer.parseInt(characterData.get(index));
-       System.out.println("Health: " + health);
+       return Integer.parseInt(characterData.get(index));
     } catch (NumberFormatException e) {
         System.out.println("Not a number. " + e.getMessage());
+        return -1;
     } catch (IndexOutOfBoundsException e) {
         System.out.println("Invalid string positioning. " + e.getMessage());
+        return -1;
+    } finally {
+        System.out.println("Character processing completed");
     }
-    System.out.println("Character processing completed");
 }
