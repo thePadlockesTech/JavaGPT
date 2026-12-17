@@ -1,3 +1,0 @@
-Every character has an inventory
--make Inventory class that holds objects, which means an ArrayList??
--Items need to a super class for consumables and weapons.

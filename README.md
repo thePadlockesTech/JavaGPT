@@ -92,3 +92,10 @@ Whenever you're confused about where to put code, ask yourself three questions:
 - Ownership: Which object owns this data?
 - Responsibility: Which object should perform this action?
 - Reusability: Will multiple classes need this functionality?
+
+Starting once again after a break, a short stream of Fortnite, a couple of beef jerkys and a 5 hour energy shot. 
+
+ChatGPT suggested that I break the problem down, which I should have thought of before.
+
+Open/Closed Principle: Software should be open for extention but closed for modification. 
+

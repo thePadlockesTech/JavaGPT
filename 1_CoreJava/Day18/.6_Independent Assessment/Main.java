@@ -1,3 +1,4 @@
+import java.lang.reflect.Array;
 import java.util.ArrayList;
 
 public class Main {
@@ -31,50 +32,105 @@ public class Main {
                 target.getName() + " now has " + target.getHealth() + " HP!");
     }
 
+    public static void displayInventory(Character character) {
+        System.out.println(character.getName() + "'s inventory size: " +
+                character.getInventory().size());
+        for(Potion potion : character.getInventory()) {
+            System.out.println(potion.getName() + ": " + potion.getRestoreAmount());
+        }
+    }
+
     public static void main(String[] args) {
 
-        ArrayList<Character> characters = new ArrayList<>();
-        Rogue losse = new Rogue("Losse", 180, 25, 60);
-        Mage muse = new Mage("Muse", 100, 20, 25);
-        characters.add(losse);
-        characters.add(new Warrior("Rubbe", 250, 30, 10));
-        characters.add(muse);
-        characters.add(new Monster("Hemogobin", 300, 15));
+        Rogue losse = new Rogue("Losse", 100, 25, 60);
+        Mage muse = new Mage("Muse", 100, 20, 50);
 
-        Weapon ironSword = new Weapon("Iron Sword", 50);
-        Weapon ironDagger = new Weapon("Iron Dagger", 35);
-        Weapon crystalStaff = new Weapon("Crystal Staff", 20);
+        losse.takeDamage(60);
+        muse.calculateAttackDamage();
+        muse.calculateAttackDamage();
 
-        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
-        attack(characters.get(1), characters.get(3));
-        characters.get(1).equip(ironSword);
-        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
-        attack(characters.get(1), characters.get(3));
+        ManaPotion manaPotion = new ManaPotion("Mana Potion", 30);
+        HealthPotion smallHealthPotion = new HealthPotion("Small Health Potion", 25);
+        HealthPotion largeHealthPotion = new HealthPotion("Large Health Potion", 50);
 
-        characters.get(2).equip(crystalStaff);
-        System.out.println(characters.get(2).getName() + " has: " + characters.get(2).getAttackPower() + " attack power!");
-        attack(characters.get(2), characters.get(3));
-        System.out.println(characters.get(2).getName() + " has: " + characters.get(2).getAttackPower() + " attack power!");
-        attack(characters.get(2), characters.get(3));
+        losse.addItem(smallHealthPotion);
+        losse.addItem(largeHealthPotion);
+        losse.addItem(manaPotion);
 
-        characters.get(0).equip(ironDagger);
-        System.out.println(characters.get(0).getName() + " has: " + characters.get(0).getAttackPower() + " attack power!");
-        attack(characters.get(0), characters.get(1));
+        displayInventory(losse);
 
-        characters.get(1).equip(ironDagger);
-        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
-        attack(characters.get(1), characters.get(0));
-        characters.get(1).equip(null);
-        System.out.println(characters.get(1).getName() + " has: " + characters.get(1).getAttackPower() + " attack power!");
-        attack(characters.get(1), characters.get(0));
+        ManaPotion smallManaPotion = new ManaPotion("Small Mana Potion", 15);
 
+        muse.addItem(manaPotion);
+        muse.addItem(smallManaPotion);
+        muse.addItem(smallHealthPotion);
 
-        System.out.println(muse.getName() + " has: " +
-                muse.getMana() + " mana!");
+        displayInventory(muse);
 
-        System.out.println(losse.getName() + " has: " +
-                losse.getEnergy() + " energy!");
+        boolean consumed = losse.usePotion(smallHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
 
+        consumed = losse.usePotion(largeHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
+
+        consumed = losse.usePotion(manaPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
+
+        consumed = losse.usePotion(smallHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
+
+        consumed = muse.usePotion(manaPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Mana: " + muse.getMana());
+        displayInventory(muse);
+
+        consumed = muse.usePotion(smallManaPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Mana: " + muse.getMana());
+        displayInventory(muse);
+
+        consumed = muse.usePotion(smallHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + muse.getHealth());
+        displayInventory(muse);
+
+        muse.addItem(manaPotion);
+
+        consumed = muse.usePotion(manaPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Mana: " + muse.getMana());
+        displayInventory(muse);
+
+        muse.addItem(manaPotion);
+
+        consumed = muse.usePotion(manaPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Mana: " + muse.getMana());
+        displayInventory(muse);
+
+        losse.addItem(smallHealthPotion);
+        losse.addItem(smallHealthPotion);
+        losse.takeDamage(40);
+        consumed = losse.usePotion(smallHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
+        losse.takeDamage(100);
+        consumed = losse.usePotion(smallHealthPotion);
+        System.out.println("Consumed: " + consumed);
+        System.out.println("Health: " + losse.getHealth());
+        displayInventory(losse);
+
+        losse.getInventory().clear();
+        displayInventory(losse);
     }
 }
 
