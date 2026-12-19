@@ -139,3 +139,13 @@ public Character(String name, int health) {
     this.health = health;
 }
 
+(.4) New Direction
+
+I wanted ChatGPT to move me in the direction of backend and enterprise development, so we are adjusting. 80% backend/enterprise and 20% game development for possible more stable career work since it is pretty hard getting into the game industry. 
+
+Making a new BankingManagementSystem project. 
+
+Unchecked vs checked exception, throw vs throws.
+
+(.5) Creating custom exception classes
+
