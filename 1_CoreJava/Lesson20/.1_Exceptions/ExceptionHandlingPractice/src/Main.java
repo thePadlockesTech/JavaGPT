@@ -6,7 +6,7 @@ void main() {
     arithmeticError();
     invalidReference();
     invalidCollectionAccess();
-    */
+
     ArrayList<String> characterData = new ArrayList<>();
 
     characterData.add("100");
@@ -15,6 +15,14 @@ void main() {
 
     int health = retrieveCharacterHealth(characterData, 3);
     System.out.println("Health: " + health);
+    */
+
+    createWeapon("Iron Sword", 25);
+    createWeapon("Training Sword",0);
+    createWeapon("Steel Axe", -10);
+    createWeapon("", 20);
+    createWeapon("  ", 15);
+    createWeapon(null, 30);
 
 }
 
@@ -62,3 +70,16 @@ int retrieveCharacterHealth(ArrayList<String> characterData, int index) {
         System.out.println("Character processing completed");
     }
 }
+
+void createWeapon(String weaponName, int damage) {
+    try {
+        Weapon weapon = new Weapon(weaponName,damage);
+        System.out.println("Name: " + weapon.getName() + "\nDamage: " + weapon.getDamage());
+
+    } catch (IllegalArgumentException e) {
+        System.out.println(e.getMessage());
+    }
+
+    System.out.println("Program completed\n");
+}
+

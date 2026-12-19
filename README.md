@@ -125,3 +125,17 @@ Execute cleanup and other operations regardless of whether an exception occurs, 
 
 a finally block can execute even if try and catch have return statements. it executes before those returns happen. 
 
+(.3) Throwing Exceptions 
+
+Deliberately handle exceptions instead of doing it automatically through Java. 
+
+public Character(String name, int health) {
+    if (health <= 0) {
+        throw new IllegalArgumentException(
+                "Starting health must be positive.");
+    }
+
+    this.name = name;
+    this.health = health;
+}
+
